@@ -44,6 +44,9 @@ Text is encrypted one character at a time. Each character is turned into its cha
 |---|---|
 | `rsa.js` | The RSA algorithm |
 | `demo.js` | Runs key generation, encryption and decryption in the terminal |
+| `index.html` | Web page for the RSA tool |
+| `style.css` | Web page styling |
+| `app.js` | Connects the web page buttons to `rsa.js` |
 
 Functions in `rsa.js`:
 
@@ -60,7 +63,9 @@ Functions in `rsa.js`:
 
 ## Running it
 
-Requires [Node.js](https://nodejs.org/).
+**Website:** open `index.html` in any browser. No install needed.
+
+**Terminal:** requires [Node.js](https://nodejs.org/).
 
 ```bash
 node demo.js                              # default message, p = 61, q = 53, e = 17
