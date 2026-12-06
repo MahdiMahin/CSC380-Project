@@ -2,6 +2,11 @@
 
 CSC 380 Computer Security project: designing an asymmetric encryption and decryption algorithm using **RSA**.
 
+## Group Members
+- Al Naheyan
+- Mahdi Mahin
+- Kapil Tamang
+
 The RSA algorithm is implemented from scratch in JavaScript, with no crypto libraries. It uses `BigInt` so the math stays exact.
 
 ## How RSA Works
