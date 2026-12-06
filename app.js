@@ -28,7 +28,9 @@ function generate() {
     showMsg(err.message, "error");
   }
   // old ciphertext no longer matches the new keys
-  ["cipherOut", "cipherIn", "plainOut"].forEach(id => $(id).value = "");
+  $("cipherIn").value = "";
+  $("plainOut").textContent = "";
+  $("chips").innerHTML = '<p class="empty">Encrypted numbers appear here.</p>';
   $("encTrace").innerHTML = "";
   $("decTrace").innerHTML = "";
 }
@@ -53,9 +55,12 @@ function encrypt() {
     const msg = $("msgIn").value;
     if (!msg) return;
     const cipher = RSA.encrypt(msg, keys.e, keys.n);
-    $("cipherOut").value = cipher.join(" ");
+    // one tile per character: the character on top, its encrypted number below
+    $("chips").innerHTML = [...msg].map((ch, i) =>
+      `<div class="chip" style="animation-delay:${Math.min(i, 30) * 25}ms"><small>${ch === " " ? "space" : escapeHtml(ch)}</small><b>${cipher[i]}</b></div>`
+    ).join("");
     $("cipherIn").value = cipher.join(" ");
-    $("plainOut").value = "";
+    $("plainOut").textContent = "";
     $("decTrace").innerHTML = "";
     const first = [...msg][0];
     const m = first.codePointAt(0);
@@ -74,13 +79,13 @@ function decrypt() {
   if (!raw) return;
   try {
     const nums = raw.split(/[\s,]+/).map(x => BigInt(x));
-    $("plainOut").value = RSA.decrypt(nums, keys.d, keys.n);
+    $("plainOut").textContent = RSA.decrypt(nums, keys.d, keys.n);
     const m = RSA.modPow(nums[0], keys.d, keys.n);
     $("decTrace").innerHTML =
       `First number: c = ${nums[0]}<br>` +
       `m = ${nums[0]}<sup>${keys.d}</sup> mod ${keys.n} = <b>${m}</b> → "<b>${escapeHtml(String.fromCodePoint(Number(m)))}</b>"`;
   } catch (err) {
-    $("plainOut").value = "";
+    $("plainOut").textContent = "";
     $("decTrace").innerHTML = `<span class="err">Could not decrypt. Ciphertext must be whole numbers separated by spaces.</span>`;
   }
 }

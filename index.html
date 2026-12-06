@@ -5,20 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RSA Encryption and Decryption</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top">
-    <h1>RSA Encryption and Decryption</h1>
-    <p>Generate a public/private key pair, encrypt a message with the public key, and decrypt it with the private key.</p>
+  <header class="band">
+    <div class="wrap head">
+      <div>
+        <p class="course">CSC 380 Computer Security</p>
+        <h1>RSA Encryption and Decryption</h1>
+        <p class="sub">Generate a key pair, lock a message with the public key, and unlock it with the private key.</p>
+      </div>
+      <div class="legend">
+        <div class="lg pub"><i></i><span><b>Public key (e, n)</b>anyone can encrypt</span></div>
+        <div class="lg priv"><i></i><span><b>Private key (d, n)</b>only the owner can decrypt</span></div>
+      </div>
+    </div>
   </header>
 
-  <main class="grid">
+  <main class="wrap flow">
 
     <!-- Step 1: Key generation -->
-    <section class="panel">
-      <div class="panel-head"><span class="num">1</span> Generate Keys</div>
+    <section class="panel keys">
+      <div class="panel-head"><span class="num">1</span><h2>Generate keys</h2></div>
       <div class="row">
         <label>p (prime)<input type="number" id="pIn" value="61" min="2" /></label>
         <label>q (prime)<input type="number" id="qIn" value="53" min="2" /></label>
@@ -26,48 +35,46 @@
       </div>
       <div class="btn-row">
         <button class="btn ghost" id="randomBtn">Random primes</button>
-        <button class="btn primary" id="genBtn">Generate Keys</button>
+        <button class="btn solid" id="genBtn">Generate keys</button>
       </div>
       <div class="msg" id="keyMsg"></div>
-      <div class="results">
-        <div><span>n = p × q</span><b id="nOut">–</b></div>
-        <div><span>φ = (p−1)(q−1)</span><b id="phiOut">–</b></div>
-        <div><span>e (public exponent)</span><b id="eOut">–</b></div>
-        <div><span>d (private exponent)</span><b id="dOut">–</b></div>
-      </div>
-      <div class="key public"><span>Public key (e, n)</span><b id="pubOut">–</b></div>
-      <div class="key private"><span>Private key (d, n)</span><b id="privOut">–</b></div>
+      <dl class="results">
+        <div><dt>n = p × q</dt><dd id="nOut">–</dd></div>
+        <div><dt>φ = (p−1)(q−1)</dt><dd id="phiOut">–</dd></div>
+        <div><dt>e</dt><dd id="eOut">–</dd></div>
+        <div><dt>d = e⁻¹ mod φ</dt><dd id="dOut">–</dd></div>
+      </dl>
+      <div class="key pub"><span>Public key</span><b id="pubOut">–</b></div>
+      <div class="key priv"><span>Private key</span><b id="privOut">–</b></div>
     </section>
 
+    <div class="link"><span class="arrow pub"></span><small>public key</small></div>
+
     <!-- Step 2: Encrypt -->
-    <section class="panel">
-      <div class="panel-head"><span class="num">2</span> Encrypt</div>
-      <label>Message
-        <textarea id="msgIn" rows="2">Hello CCNY!</textarea>
-      </label>
-      <button class="btn primary" id="encBtn">Encrypt with Public Key</button>
-      <label>Ciphertext (numbers sent over the network)
-        <textarea id="cipherOut" rows="4" readonly></textarea>
-      </label>
+    <section class="panel enc">
+      <div class="panel-head"><span class="num">2</span><h2>Encrypt</h2><code>c = m<sup>e</sup> mod n</code></div>
+      <label>Message<textarea id="msgIn" rows="2">Hello CCNY!</textarea></label>
+      <button class="btn solid" id="encBtn">Encrypt with public key</button>
+      <div class="out-label">Ciphertext <span>each character becomes one number</span></div>
+      <div class="chips" id="chips"><p class="empty">Encrypted numbers appear here.</p></div>
       <div class="trace" id="encTrace"></div>
     </section>
 
+    <div class="link"><span class="arrow"></span><small>ciphertext</small></div>
+
     <!-- Step 3: Decrypt -->
-    <section class="panel">
-      <div class="panel-head"><span class="num">3</span> Decrypt</div>
-      <label>Ciphertext to decrypt
-        <textarea id="cipherIn" rows="4" placeholder="Numbers separated by spaces"></textarea>
-      </label>
-      <button class="btn danger" id="decBtn">Decrypt with Private Key</button>
-      <label>Decrypted message
-        <textarea id="plainOut" rows="2" readonly></textarea>
-      </label>
+    <section class="panel dec">
+      <div class="panel-head"><span class="num">3</span><h2>Decrypt</h2><code>m = c<sup>d</sup> mod n</code></div>
+      <label>Ciphertext received<textarea id="cipherIn" rows="3" placeholder="Numbers separated by spaces"></textarea></label>
+      <button class="btn solid" id="decBtn">Decrypt with private key</button>
+      <div class="out-label">Decrypted message</div>
+      <output class="plain" id="plainOut"></output>
       <div class="trace" id="decTrace"></div>
     </section>
 
   </main>
 
-  <footer class="foot">CSC 380 Computer Security · Al Naheyan, Mahdi Mahin, Kapil Tamang</footer>
+  <footer class="wrap foot">Al Naheyan · Mahdi Mahin · Kapil Tamang</footer>
 
   <script src="rsa.js"></script>
   <script src="app.js"></script>
