@@ -2,6 +2,8 @@
 
 CSC 380 Computer Security project: designing an asymmetric encryption and decryption algorithm using **RSA**.
 
+**Live site:** https://csc380-project.vercel.app/
+
 ## Group Members
 - Al Naheyan
 - Mahdi Mahin
